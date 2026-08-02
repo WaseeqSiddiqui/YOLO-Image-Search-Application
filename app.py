@@ -127,6 +127,14 @@ if option == "Process new images":
                         st.code(str(metadata_path))
                         st.session_state.metadata = metadata
                         st.session_state.unique_classes, st.session_state.count_options = get_unique_classes_counts(metadata)
+
+                        # Poora metadata download karne ka button — taake baad me "Load existing metadata" me use ho sake
+                        st.download_button(
+                            label="📥 Download Full Metadata (JSON)",
+                            data=json.dumps(metadata, indent=2),
+                            file_name="metadata.json",
+                            mime="application/json"
+                        )
                 except Exception as e:
                     st.error(f"Error during inference: {str(e)}")
             else:
